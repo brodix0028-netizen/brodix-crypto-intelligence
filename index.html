@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>BRODIX Crypto Intelligence</title>
+  <meta name="description" content="A read-only cryptocurrency market intelligence dashboard powered by CoinGecko data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">B</span><span>BRODIX <small>CRYPTO INTELLIGENCE</small></span></a>
+      <div class="top-actions"><span class="status-dot"></span><span id="connection-label">Connecting to market data…</span><button id="refresh-btn" class="icon-button" title="Refresh market data" aria-label="Refresh market data">↻</button></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div><p class="eyebrow">MARKET INTELLIGENCE / READ-ONLY</p><h1>See the market.<br><span>Understand the signal.</span></h1><p class="subhead">A clean workspace for exploring crypto market data and tracking a personal watchlist.</p></div>
+        <div class="hero-chip"><span class="pulse"></span> LIVE DATA <small>CoinGecko API</small></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Market overview">
+        <article class="stat-card"><p>Global market cap</p><strong id="global-cap">—</strong><small id="global-cap-change">Waiting for data</small></article>
+        <article class="stat-card"><p>24h trading volume</p><strong id="global-volume">—</strong><small>Across tracked markets</small></article>
+        <article class="stat-card"><p>BTC dominance</p><strong id="btc-dominance">—</strong><small>Bitcoin share of market cap</small></article>
+        <article class="stat-card"><p>Markets tracked</p><strong id="market-count">—</strong><small>Top market-cap assets</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel market-panel">
+          <div class="panel-heading"><div><p class="eyebrow">MARKET EXPLORER</p><h2>Top cryptocurrencies</h2></div><input id="search-input" class="search" type="search" placeholder="Search assets…" aria-label="Search assets"></div>
+          <div class="table-wrap"><table><thead><tr><th>Asset</th><th>Price</th><th>24h</th><th>Market cap</th><th></th></tr></thead><tbody id="market-body"><tr><td colspan="5" class="empty">Loading market data…</td></tr></tbody></table></div>
+          <p class="source-note">Market data supplied by <a href="https://www.coingecko.com/" target="_blank" rel="noreferrer">CoinGecko</a>. Prices may be delayed and are for information only.</p>
+        </article>
+
+        <aside class="side-stack">
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">YOUR TRACKER</p><h2>Portfolio snapshot</h2></div><span class="tag">LOCAL ONLY</span></div>
+            <div class="portfolio-total"><small>Estimated value</small><strong id="portfolio-total">$0.00</strong></div>
+            <form id="holding-form" class="holding-form">
+              <label>Asset<select id="holding-coin" aria-label="Portfolio asset"></select></label>
+              <label>Amount held<input id="holding-amount" type="number" min="0" step="any" placeholder="e.g. 0.25" required></label>
+              <button class="primary-button" type="submit">Add holding</button>
+            </form>
+            <div id="holdings-list" class="holdings-list"><p class="muted">No holdings added yet.</p></div>
+            <p class="tiny-note">This is a manual tracker, not a wallet connection. Data stays in this browser.</p>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">QUICK ACCESS</p><h2>Watchlist</h2></div><span class="tag">SAVED HERE</span></div>
+            <div id="watchlist" class="watchlist"><p class="muted">Add assets from the market table.</p></div>
+          </article>
+        </aside>
+      </section>
+
+      <section class="panel assistant-panel">
+        <div class="panel-heading"><div><p class="eyebrow">BRODIX ASSISTANT</p><h2>Market data explainer</h2><p class="muted">Ask about the figures on this page. Answers are generated from the loaded market snapshot.</p></div><span class="assistant-icon">✦</span></div>
+        <div class="prompt-row">
+          <button class="prompt" data-question="Summarize the market snapshot">Summarize the market</button>
+          <button class="prompt" data-question="Which tracked assets are up or down today?">What is up or down?</button>
+          <button class="prompt" data-question="Explain market capitalization and BTC dominance">Explain market terms</button>
+        </div>
+        <form id="assistant-form" class="assistant-form"><input id="assistant-input" placeholder="Ask a question about the displayed data…" aria-label="Ask the market assistant"><button class="primary-button" type="submit">Ask</button></form>
+        <div id="assistant-answer" class="assistant-answer" aria-live="polite">Hello! I can summarize the current snapshot, explain market terms, and describe 24-hour changes. I do not predict prices or provide buy/sell recommendations.</div>
+      </section>
+
+      <footer><span>© <span id="year"></span> BRODIX Crypto Intelligence</span><span>Independent educational tool · Not financial advice · No trading functionality</span></footer>
+    </main>
+  </div>
+</body>
+</html>
